@@ -1,13 +1,31 @@
 #!/bin/bash
+
 view_timetable() {
-    echo "Daily timetable (local time; arrival before departure means next day)"
-    tail -n +2 "$SERVICES" | sort -t, -k5,5 -k1,1 | print_services
+    echo "Daily timetable"
+    echo "An earlier arrival time means arrival on the next day"
+    echo "ID | Type | Origin | Destination | Departure | Arrival"
+
+    tail -n +2 "$services" | sort -t, -k5,5 | tr ',' '|'
 }
 
 search_timetable() {
-    local query
-    read -r -p "Search ID, type, origin or destination: " query || return 1
-    if ! valid_text "$query"; then echo "Enter a valid search term."; return 1; fi
-    awk -F, -v q="$query" 'NR > 1 && index(tolower($1 "," $2 "," $3 "," $4),tolower(q)) {print}' "$SERVICES" |
-        sort -t, -k5,5 -k1,1 | print_services
+    echo "Enter ID, type, origin or destination:"
+    read search || return
+
+    if [ -z "$search" ]; then
+        echo "Enter a search term"
+        return
+    fi
+
+    awk -F, -v search="$search" '
+        NR > 1 && index(tolower($1 "," $2 "," $3 "," $4), tolower(search)) {
+            print $1 " | " $2 " | " $3 " | " $4 " | " $5 " | " $6
+            found = 1
+        }
+
+        END {
+            if (!found)
+                print "No services found"
+        }
+    ' "$services"
 }
