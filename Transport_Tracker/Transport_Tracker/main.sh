@@ -1,15 +1,12 @@
 #!/bin/bash
-
 cd "$(dirname "$0")" || exit
-
 source data_manager.sh
 source timetable.sh
 source delay_tracker.sh
 source reports.sh
-
 init_data
-
-while true
+choice=""
+while [ "$choice" != "0" ]
 do
     echo
     echo "PUBLIC TRANSPORT TIMETABLE AND DELAY TRACKER"
@@ -22,10 +19,8 @@ do
     echo "7. View delay history"
     echo "8. Generate summary report"
     echo "0. Exit"
-
     echo "Enter your choice:"
     read choice || break
-
     case "$choice" in
         1) view_timetable ;;
         2) search_timetable ;;
@@ -35,12 +30,7 @@ do
         6) view_status ;;
         7) view_history ;;
         8) generate_report ;;
-        0)
-            echo "Goodbye!"
-            break
-            ;;
-        *)
-            echo "Invalid choice"
-            ;;
+        0) echo "Goodbye!" ;;
+        *) echo "Invalid choice" ;;
     esac
 done
