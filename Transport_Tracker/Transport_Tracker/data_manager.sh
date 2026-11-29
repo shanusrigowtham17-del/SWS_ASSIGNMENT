@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Shared storage and validation functions. CSV fields cannot contain commas.
 DATA_DIR="${TRANSPORT_DATA_DIR:-$SCRIPT_DIR/data}"
 SERVICES="$DATA_DIR/services.csv"
 DELAYS="$DATA_DIR/delays.csv"
