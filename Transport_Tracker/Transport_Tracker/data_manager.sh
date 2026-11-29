@@ -1,4 +1,5 @@
-#!/usr/bin/env bash
+#!/bin/envbash
+
 DATA_DIR="${TRANSPORT_DATA_DIR:-$SCRIPT_DIR/data}"
 SERVICES="$DATA_DIR/services.csv"
 DELAYS="$DATA_DIR/delays.csv"
